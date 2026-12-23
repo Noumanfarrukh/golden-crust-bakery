@@ -1,0 +1,45 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="{% static 'menu/style.css' %}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bakery</title>
+</head>
+<body>
+    <header>
+        <h1>Welcome to Our Bakery</h1>
+        <p>Freshly baked products, made with love!</p>
+    </header>
+
+    <h2>Our Categories</h2>
+
+    <div class="categories">
+        {% for category in categories %}
+            <div class="category">
+                {{ category.name }}
+            </div>
+        {% endfor %}
+    </div>
+
+    <h2>Our Products</h2>
+    <div class="products">
+        {% for product in products %}
+            <div class="product-card">
+                <h3><a href="{% url 'product_detail' product.id %}">
+        {{ product.name }}
+    </a></h3>
+                <p>{{ product.description }}</p>
+                <p class="price">Rs. {{ product.price }}</p>
+                <p>Category: {{ product.category.name }}</p>
+            </div>
+        {% empty %}
+            <p>No products available.</p>
+        {% endfor %}
+    </div>
+
+
+</body>
+</html>
